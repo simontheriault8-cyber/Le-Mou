@@ -276,9 +276,7 @@ export const OccupationDossier: React.FC<OccupationDossierProps> = ({
             {dict.core.printGeneratedOn} {new Date().toLocaleDateString(language === 'fr' ? 'fr-CA' : 'en-CA')}
           </span>
         </div>
-        <p className="text-[11px] text-slate-600 mt-0.5">
-          {dict.core.versionTag} · {dict.core.lastUpdatedBadge}
-        </p>
+        <p className="text-[11px] text-slate-600 mt-0.5">{dict.core.versionTag}</p>
       </div>
 
       {/* Occupation Header & KPI Strip */}
@@ -300,9 +298,6 @@ export const OccupationDossier: React.FC<OccupationDossierProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <span className="px-2.5 py-1.5 rounded text-xs font-medium bg-slate-50 border border-slate-200 text-slate-700">
-                {dict.core.lastUpdatedBadge}
-              </span>
               <span
                 className={`px-3 py-1.5 rounded text-xs font-semibold border ${
                   activeForce === 'reg'

@@ -3,7 +3,6 @@ import type { Language } from '../types/mol';
 export interface CoreDictionary {
   brandTitle: string;
   versionTag: string;
-  lastUpdatedBadge: string;
   navDossier: string;
   navSimulator: string;
   navCompare: string;
@@ -41,8 +40,7 @@ export interface CoreDictionary {
 export const CORE_DICT: Record<Language, CoreDictionary> = {
   fr: {
     brandTitle: 'PIESMR · LGPM 26/27',
-    versionTag: 'LGPM 26/27 V5 · Valide à partir du 20 novembre 2026',
-    lastUpdatedBadge: 'À jour depuis le 20 novembre 2026',
+    versionTag: 'LGPM 26/27 V5 · À jour depuis le 20 novembre 2026',
     navDossier: 'Dossier',
     navSimulator: 'Simulateur',
     navCompare: 'Comparer',
@@ -89,8 +87,7 @@ export const CORE_DICT: Record<Language, CoreDictionary> = {
   },
   en: {
     brandTitle: 'NCMSTEP · MOL 26/27',
-    versionTag: 'MOL 26/27 V5 · Valid starting 20 November 2026',
-    lastUpdatedBadge: 'Updated as of 20 November 2026',
+    versionTag: 'MOL 26/27 V5 · Updated as of 20 November 2026',
     navDossier: 'Dossier',
     navSimulator: 'Simulator',
     navCompare: 'Compare',
