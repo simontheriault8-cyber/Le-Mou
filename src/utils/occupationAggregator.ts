@@ -84,6 +84,11 @@ function matchesMosidOrAlias(
     if (tableId === 'I' && label.includes('WFE')) return false;
     return m === '00304';
   }
+  if (occ.mosid === '00238') {
+    // List H was not updated in V5 and still uses MOSID 00236 for GEO TECH
+    if (tableId === 'H' && m === '00236') return true;
+    return m === '00238';
+  }
   if (occ.mosid === '00407') {
     return m === '00407' || m === '00407-02';
   }
@@ -98,13 +103,17 @@ function matchesOfficerRow(occ: OccupationMaster, rowMosid: string | undefined, 
   if (occ.id === 'OFF-DEO') {
     return !rowMosid || rowMosid === 'GEN-OFF';
   }
+  if (occ.mosid === '00195' && upper.includes('00424') && !upper.includes('00195')) {
+    return false;
+  }
   if (rowMosid && rowMosid.includes(occ.mosid)) return true;
 
   const mapKeywords: Record<string, string[]> = {
     '00393': ['MEDICAL OFFICER', 'MOTP', 'MÉD', 'MED ('],
     '00390': ['MEDICAL SPECIALIST', 'MOTP'],
     '00191': ['DENTAL', 'DOTP'],
-    '00195': ['NURSING', 'NURSE PRACTITIONER'],
+    '00195': ['NURSING', 'REGISTERED NURSE', 'SOINS INFIRMIERS'],
+    '00424': ['NURSE PRACTITIONER', 'INFIRMIER(-IÈRE) PRATICIEN', '00424'],
     '00198': ['SOCIAL WORK', 'SWO'],
     '00374': ['PHYSICIAN ASSISTANT', 'PA)'],
     '00204': ['LEGAL'],

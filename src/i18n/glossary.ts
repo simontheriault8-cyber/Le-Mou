@@ -32,7 +32,7 @@ export const GLOSSARY_DICT: Record<Language, GlossaryDictionary> = {
     discontinued: 'N’est plus offert',
     provisionalWarning: 'Qualification provisoire (formation delta / ECE requise)',
     originalOfficialTextNote:
-      'Les extraits réglementaires ci-dessous conservent le libellé officiel exact des tableaux LGPM 26/27 V4.',
+      'Les extraits réglementaires ci-dessous conservent le libellé officiel exact des tableaux LGPM 26/27 V5.',
     terms: {
       MOSID: {
         code: 'ID SGPM',
@@ -87,7 +87,7 @@ export const GLOSSARY_DICT: Record<Language, GlossaryDictionary> = {
     discontinued: 'No longer offered',
     provisionalWarning: 'Provisional qualification (delta training / OJE required)',
     originalOfficialTextNote:
-      'Regulatory excerpts below preserve the exact official wording from the MOL 26/27 V4 source tables.',
+      'Regulatory excerpts below preserve the exact official wording from the MOL 26/27 V5 source tables.',
     terms: {
       MOSID: {
         code: 'MOSID',

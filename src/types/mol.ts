@@ -3,7 +3,7 @@ export type Language = 'fr' | 'en';
 export type ForceType = 'reg' | 'res' | 'both';
 export type PersonnelType = 'ncm' | 'officer';
 export type TableId = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'J-1' | 'K' | 'L';
-export type CommandCode = 'RCN' | 'CA' | 'RCAF' | 'CMP Health' | 'CMP Support' | 'CFINTCOM' | 'CFPM' | 'ALL';
+export type CommandCode = 'RCN' | 'CA' | 'RCAF' | 'CJFC' | 'CMP Health' | 'CMP Support' | 'CFINTCOM' | 'CFPM' | 'ALL';
 
 export interface FootnoteEntry {
   key: string; // e.g., "A:general:1", "A:note:2", "B:app:29:note:1", "H:00366:note:1"

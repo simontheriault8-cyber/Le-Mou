@@ -18,7 +18,7 @@ interface OccupationSidebarProps {
   onCoraOnlyChange: (val: boolean) => void;
 }
 
-const COMMAND_OPTIONS = ['ALL', 'RCN', 'CA', 'RCAF', 'CMP Health', 'CMP Support', 'CFINTCOM', 'CFPM'];
+const COMMAND_OPTIONS = ['ALL', 'RCN', 'CA', 'RCAF', 'CJFC', 'CMP Health', 'CMP Support', 'CFINTCOM', 'CFPM'];
 
 export const OccupationSidebar: React.FC<OccupationSidebarProps> = ({
   occupations,

@@ -16,7 +16,7 @@ export const LIST_AF_FOOTNOTES: FootnoteEntry[] = [
     scope: 'note',
     noteNumber: '1',
     title: 'Note 1 — Categories of skilled and semi-skilled applicants',
-    text: 'Description of categories of skilled and semi-skilled applicants:\n• 1.a. PSD/C = Post-Secondary Diploma/Certificate. Considered a semi-skilled applicant whose civilian training/education equates to some portion or all of initial occupational training in the CAF.\n• 1.b. CTQ = Civilian Trade Qualified. Considered a semi-skilled applicant whose civilian training/education and/or experience and/or certification(s) equate to some portion or all of advanced occupational training in the CAF.\n• 1.c. MOQ = Military Occupation Qualified. Considered a skilled applicant, who either: (1) was previously fully trained in the same Regular Force (Reg F) occupation and is re-enrolling (<5 years after departing CAF: automatically acknowledged as qualifying for any PI/RA incentives specified for MOQ at List A; >5 years after departing CAF: OA should expect to be contacted by recruiters for confirmation of quals and eligibility for PI/RA incentives); or (2) has been fully trained in the equivalent Reserve Force occupation and is completing a Component Transfer into the Reg F.',
+    text: 'Description of categories of skilled and semi-skilled applicants:\n• 1.a. PSD/C = Post-Secondary Diploma/Certificate. Considered a semi-skilled applicant whose civilian training/education equates to some portion or all of initial occupational training in the CAF.\n• 1.b. CTQ = Civilian Trade Qualified. Considered a semi-skilled applicant whose civilian training/education and/or experience and/or certification(s) equate to some portion or all of advanced occupational training in the CAF.\n• 1.c. MOQ = Military Occupation Qualified. Considered a skilled applicant, who either:\n  - was previously fully trained in the same Regular Force (Reg F) occupation and is re-enrolling (<5 years after departing CAF: automatically acknowledged as qualifying for any PIRA incentives specified for MOQ at List A of the MOL; >5 years after departing CAF: OA should expect to be contacted by recruiters for confirmation of quals and eligibility for PIRA incentives); or\n  - has been fully trained in the equivalent Reserve Force occupation and is completing a Component Transfer into the Reg F.',
   },
   {
     key: 'A:note:2',
@@ -47,8 +47,8 @@ export const LIST_AF_FOOTNOTES: FootnoteEntry[] = [
     tableId: 'A',
     scope: 'note',
     noteNumber: '5',
-    title: 'Note 5 — MUSCN Audition (DAOD 5047-1)',
-    text: 'MUSCN: Determined in accordance with DAOD 5047-1, Canadian Forces Music Support. All musician applicants must perform an audition to determine skills and abilities by the OA.',
+    title: 'Note 5 — MUSCN Audition (DAOD 5041-1)',
+    text: 'MUSCN: Determined in accordance with DAOD 5041-1, Canadian Forces Music Support. All musician applicants must perform an audition to determine skills and abilities by the OA.',
   },
   {
     key: 'A:note:6',

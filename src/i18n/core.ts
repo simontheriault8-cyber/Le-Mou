@@ -3,6 +3,7 @@ import type { Language } from '../types/mol';
 export interface CoreDictionary {
   brandTitle: string;
   versionTag: string;
+  lastUpdatedBadge: string;
   navDossier: string;
   navSimulator: string;
   navCompare: string;
@@ -40,7 +41,8 @@ export interface CoreDictionary {
 export const CORE_DICT: Record<Language, CoreDictionary> = {
   fr: {
     brandTitle: 'PIESMR · LGPM 26/27',
-    versionTag: 'LGPM 26/27 V4 · En vigueur le 11 septembre 2026',
+    versionTag: 'LGPM 26/27 V5 · Valide à partir du 20 novembre 2026',
+    lastUpdatedBadge: 'À jour depuis le 20 novembre 2026',
     navDossier: 'Dossier',
     navSimulator: 'Simulateur',
     navCompare: 'Comparer',
@@ -72,11 +74,12 @@ export const CORE_DICT: Record<Language, CoreDictionary> = {
     loading: 'Chargement en cours...',
     errorTitle: 'Une erreur est survenue',
     printGeneratedOn: 'Fiche générée le',
-    printFooterNote: 'Référence LGPM 26/27 V4 (4500-1 Gestionnaire des LGPM) — Usage interne de recrutement.',
+    printFooterNote: 'Référence LGPM 26/27 V5 (4500-1 Gestionnaire des LGPM) — Usage interne de recrutement.',
     commandLabels: {
       RCN: 'MRC (Marine)',
       CA: 'AC (Armée)',
       RCAF: 'ARC (Aviation)',
+      CJFC: 'CFIC (Forces interarmées)',
       'CMP Health': 'CPM Services de santé',
       'CMP Support': 'CPM Soutien',
       CFINTCOM: 'COMRENSFC',
@@ -86,7 +89,8 @@ export const CORE_DICT: Record<Language, CoreDictionary> = {
   },
   en: {
     brandTitle: 'NCMSTEP · MOL 26/27',
-    versionTag: 'MOL 26/27 V4 · Valid starting 11 September 2026',
+    versionTag: 'MOL 26/27 V5 · Valid starting 20 November 2026',
+    lastUpdatedBadge: 'Updated as of 20 November 2026',
     navDossier: 'Dossier',
     navSimulator: 'Simulator',
     navCompare: 'Compare',
@@ -118,11 +122,12 @@ export const CORE_DICT: Record<Language, CoreDictionary> = {
     loading: 'Loading...',
     errorTitle: 'An error occurred',
     printGeneratedOn: 'Summary generated on',
-    printFooterNote: 'Reference MOL 26/27 V4 (4500-1 MOL Manager) — Internal recruiting reference.',
+    printFooterNote: 'Reference MOL 26/27 V5 (4500-1 MOL Manager) — Internal recruiting reference.',
     commandLabels: {
       RCN: 'RCN (Navy)',
       CA: 'CA (Army)',
       RCAF: 'RCAF (Air Force)',
+      CJFC: 'CJFC (Joint Forces)',
       'CMP Health': 'CMP Health Services',
       'CMP Support': 'CMP Support',
       CFINTCOM: 'CFINTCOM',
