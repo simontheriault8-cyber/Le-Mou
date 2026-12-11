@@ -226,6 +226,8 @@ export const OccupationDossier: React.FC<OccupationDossierProps> = ({
   const secondaryTitle = language === 'fr' ? occ.titleEn : occ.titleFr;
   const c = dict.tables.columns;
   const sh = dict.tables.sectionHeaders;
+  const listTitle = (id: TableId) =>
+    `${dict.tables.tables[id].shortTitle} — ${dict.tables.tables[id].fullTitle}`;
   const forceLabel = activeForce === 'reg' ? dict.core.forceRegFull : dict.core.forceResFull;
 
   const handleSelectNote = (key: string) => {
@@ -375,10 +377,7 @@ export const OccupationDossier: React.FC<OccupationDossierProps> = ({
           <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <Shield className="w-4 h-4 text-[#1e3a5f] shrink-0" />
-              <h3 className="text-sm font-semibold text-slate-900">{sh.regForcePay}</h3>
-              <span className="text-xs text-slate-500 tabular-nums">
-                · {dict.tables.tables.A.shortTitle}
-              </span>
+              <h3 className="text-sm font-semibold text-slate-900">{listTitle('A')}</h3>
             </div>
             <div className="flex flex-wrap gap-1">
               {['A:general:1', 'A:note:1', 'A:note:2', 'A:note:3'].map((k) => (
@@ -456,7 +455,7 @@ export const OccupationDossier: React.FC<OccupationDossierProps> = ({
       {/* List B — Regular Force Accredited Programs */}
       {dossier.regPrograms.length > 0 && (
         <ProgramTableSection
-          title={sh.programsReg}
+          title={listTitle('B')}
           tableId="B"
           programs={dossier.regPrograms}
           footnoteMap={footnoteMap}
@@ -469,8 +468,7 @@ export const OccupationDossier: React.FC<OccupationDossierProps> = ({
         <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
           <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center gap-2.5">
             <Shield className="w-4 h-4 text-[#1e3a5f] shrink-0" />
-            <h3 className="text-sm font-semibold text-slate-900">{sh.regForcePay}</h3>
-            <span className="text-xs text-slate-500">· {dict.tables.tables.C.shortTitle}</span>
+            <h3 className="text-sm font-semibold text-slate-900">{listTitle('C')}</h3>
           </div>
           <div className="overflow-x-auto lg:overflow-x-visible">
             <table className="w-full table-auto lg:table-fixed text-left border-collapse text-xs">
@@ -522,7 +520,7 @@ export const OccupationDossier: React.FC<OccupationDossierProps> = ({
         <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
           <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center gap-2.5">
             <Award className="w-4 h-4 text-[#1e3a5f] shrink-0" />
-            <h3 className="text-sm font-semibold text-slate-900">{sh.officerAllowance}</h3>
+            <h3 className="text-sm font-semibold text-slate-900">{listTitle('D')}</h3>
           </div>
           <div className="overflow-x-auto lg:overflow-x-visible">
             <table className="w-full table-auto lg:table-fixed text-left border-collapse text-xs">
@@ -590,8 +588,7 @@ export const OccupationDossier: React.FC<OccupationDossierProps> = ({
         <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
           <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center gap-2.5">
             <Users className="w-4 h-4 text-[#1e3a5f] shrink-0" />
-            <h3 className="text-sm font-semibold text-slate-900">{sh.resForcePay}</h3>
-            <span className="text-xs text-slate-500">· {dict.tables.tables.E.shortTitle}</span>
+            <h3 className="text-sm font-semibold text-slate-900">{listTitle('E')}</h3>
           </div>
           <div className="overflow-x-auto lg:overflow-x-visible">
             <table className="w-full table-auto lg:table-fixed text-left border-collapse text-xs">
@@ -644,8 +641,7 @@ export const OccupationDossier: React.FC<OccupationDossierProps> = ({
           <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <Users className="w-4 h-4 text-[#1e3a5f] shrink-0" />
-              <h3 className="text-sm font-semibold text-slate-900">{sh.resForcePay}</h3>
-              <span className="text-xs text-slate-500">· {dict.tables.tables.F.shortTitle}</span>
+              <h3 className="text-sm font-semibold text-slate-900">{listTitle('F')}</h3>
             </div>
             <div className="flex flex-wrap gap-1">
               {['F:general:1', 'F:note:1', 'F:note:2'].map((k) => (
@@ -719,7 +715,7 @@ export const OccupationDossier: React.FC<OccupationDossierProps> = ({
       {/* List G — Reserve Force Accredited Programs */}
       {dossier.resPrograms.length > 0 && (
         <ProgramTableSection
-          title={sh.programsRes}
+          title={listTitle('G')}
           tableId="G"
           programs={dossier.resPrograms}
           footnoteMap={footnoteMap}
@@ -737,7 +733,7 @@ export const OccupationDossier: React.FC<OccupationDossierProps> = ({
             <div className="flex items-center gap-2.5">
               <FileText className="w-4 h-4 text-[#1e3a5f] shrink-0" />
               <h3 className="text-sm font-semibold text-slate-900">
-                {sh.careerProfile} — {cp.occupationLabel}
+                {listTitle('H')} — {cp.occupationLabel}
               </h3>
             </div>
             <div className="flex flex-wrap gap-1">
@@ -805,7 +801,7 @@ export const OccupationDossier: React.FC<OccupationDossierProps> = ({
       {/* List I — NCMSTEP Subsidized Programs */}
       {dossier.ncmstepPrograms.length > 0 && (
         <ProgramTableSection
-          title={sh.programsNcmstep}
+          title={listTitle('I')}
           tableId="I"
           programs={dossier.ncmstepPrograms}
           footnoteMap={footnoteMap}
@@ -819,7 +815,7 @@ export const OccupationDossier: React.FC<OccupationDossierProps> = ({
           <div className="px-5 py-3.5 bg-amber-50/70 border-b border-amber-200 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <Award className="w-4 h-4 text-amber-800 shrink-0" />
-              <h3 className="text-sm font-semibold text-slate-900">{sh.coraSection}</h3>
+              <h3 className="text-sm font-semibold text-slate-900">{listTitle('J-1')}</h3>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {['J-1:ref:A', 'J-1:ref:D', 'J-1:ref:E', 'J-1:ref:F'].map((k) => (
@@ -866,7 +862,7 @@ export const OccupationDossier: React.FC<OccupationDossierProps> = ({
         <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
           <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center gap-2.5">
             <Building2 className="w-4 h-4 text-[#1e3a5f] shrink-0" />
-            <h3 className="text-sm font-semibold text-slate-900">{sh.nonOccSection}</h3>
+            <h3 className="text-sm font-semibold text-slate-900">{listTitle('K')}</h3>
           </div>
           <div className="overflow-x-auto lg:overflow-x-visible">
             <table className="w-full table-auto lg:table-fixed text-left border-collapse text-xs">
@@ -920,7 +916,7 @@ export const OccupationDossier: React.FC<OccupationDossierProps> = ({
         <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
           <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center gap-2.5">
             <Calendar className="w-4 h-4 text-[#1e3a5f] shrink-0" />
-            <h3 className="text-sm font-semibold text-slate-900">{sh.leaveCreditSection}</h3>
+            <h3 className="text-sm font-semibold text-slate-900">{listTitle('L')}</h3>
           </div>
           <div className="overflow-x-auto lg:overflow-x-visible">
             <table className="w-full table-auto lg:table-fixed text-left border-collapse text-xs">

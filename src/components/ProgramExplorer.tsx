@@ -25,6 +25,13 @@ export const ProgramExplorer: React.FC<ProgramExplorerProps> = ({ activeForce })
   const [page, setPage] = useState(1);
   const [highlightedKey, setHighlightedKey] = useState<string | null>(null);
 
+  const activeTables = useMemo(() => {
+    if (activeForce === 'res') return [dict.tables.tables.G];
+    if (tableFilter === 'B') return [dict.tables.tables.B];
+    if (tableFilter === 'I') return [dict.tables.tables.I];
+    return [dict.tables.tables.B, dict.tables.tables.I];
+  }, [activeForce, tableFilter, dict.tables.tables]);
+
   const allPrograms = useMemo(
     () =>
       activeForce === 'reg'
@@ -133,15 +140,15 @@ export const ProgramExplorer: React.FC<ProgramExplorerProps> = ({ activeForce })
             >
               <option value="ALL">{pv.regTablesOption}</option>
               <option value="B">
-                {dict.tables.tables.B.shortTitle} — {dict.tables.tables.B.force}
+                {dict.tables.tables.B.shortTitle} — {dict.tables.tables.B.fullTitle}
               </option>
               <option value="I">
-                {dict.tables.tables.I.shortTitle} — {dict.tables.tables.I.force}
+                {dict.tables.tables.I.shortTitle} — {dict.tables.tables.I.fullTitle}
               </option>
             </select>
           ) : (
             <div className="px-3 py-2 text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-md flex items-center">
-              {pv.resTableBanner}
+              {dict.tables.tables.G.shortTitle} — {dict.tables.tables.G.fullTitle}
             </div>
           )}
 
@@ -177,11 +184,22 @@ export const ProgramExplorer: React.FC<ProgramExplorerProps> = ({ activeForce })
       </section>
 
       <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="font-semibold text-slate-700 tabular-nums">
-            {filtered.length} {pv.showingCount}
-          </span>
-          <div className="flex items-center gap-2 tabular-nums">
+        <div className="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="space-y-1 min-w-0">
+            <div className="flex flex-col gap-1">
+              {activeTables.map((tbl) => (
+                <div key={tbl.id} className="flex flex-wrap items-baseline gap-1.5">
+                  <span className="font-bold text-[#1e3a5f]">{tbl.shortTitle}</span>
+                  <span className="text-slate-400">—</span>
+                  <span className="font-semibold text-slate-900">{tbl.fullTitle}</span>
+                </div>
+              ))}
+            </div>
+            <div className="text-[11px] font-medium text-slate-600 tabular-nums">
+              {filtered.length} {pv.showingCount}
+            </div>
+          </div>
+          <div className="flex items-center gap-2 tabular-nums shrink-0">
             <button
               type="button"
               disabled={safePage <= 1}
@@ -223,7 +241,10 @@ export const ProgramExplorer: React.FC<ProgramExplorerProps> = ({ activeForce })
             <tbody className="divide-y divide-slate-100">
               {pagedRows.map((row) => (
                 <tr key={row.id} className="hover:bg-slate-50/70 align-top">
-                  <td className="py-2.5 px-2.5 tabular-nums break-words">
+                  <td
+                    className="py-2.5 px-2.5 tabular-nums break-words"
+                    title={`${dict.tables.tables[row.tableId].shortTitle} — ${dict.tables.tables[row.tableId].fullTitle}`}
+                  >
                     <span className="font-semibold text-[#1e3a5f]">{row.tableId}</span>
                     <span className="text-slate-400"> · {row.rowNumber}</span>
                   </td>
